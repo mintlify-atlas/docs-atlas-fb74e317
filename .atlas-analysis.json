@@ -1,0 +1,84 @@
+{
+  "projectType": "saas",
+  "projectName": "Judging Portal",
+  "projectDescription": "A full-stack web application for managing hackathon judging with separate portals for organizers and judges.",
+  "theme": "mint",
+  "primaryColor": "#4F46E5",
+  "lightColor": "#818CF8",
+  "darkColor": "#3730A3",
+  "navigation": {
+    "tabs": [
+      {
+        "tab": "Documentation",
+        "groups": [
+          {
+            "group": "Get Started",
+            "pages": ["introduction", "quickstart"]
+          },
+          {
+            "group": "User Guides",
+            "pages": [
+              "guides/organizer-portal",
+              "guides/judge-portal",
+              "guides/data-entry",
+              "guides/judge-assignment"
+            ]
+          },
+          {
+            "group": "Deployment",
+            "pages": [
+              "deployment/heroku",
+              "deployment/database-setup",
+              "deployment/configuration"
+            ]
+          }
+        ]
+      },
+      {
+        "tab": "API Reference",
+        "groups": [
+          {
+            "group": "Overview",
+            "pages": ["api/overview"]
+          },
+          {
+            "group": "Data Management",
+            "pages": [
+              "api/projects",
+              "api/judges",
+              "api/apis"
+            ]
+          },
+          {
+            "group": "Scoring",
+            "pages": [
+              "api/scores",
+              "api/categories",
+              "api/winners"
+            ]
+          }
+        ]
+      }
+    ]
+  },
+  "keyFeatures": [
+    "Separate portals for organizers and judges",
+    "CSV import for projects and judges",
+    "Automatic judge assignment to projects",
+    "Wave and table management for judging logistics",
+    "Real-time scoring and results tracking",
+    "Category-based judging with API sponsor prizes"
+  ],
+  "publicApiSurface": [
+    "POST /api/projects - Upload projects from CSV",
+    "PUT /api/projects - Assign waves and tables",
+    "POST /api/judgeinfo - Add judge information",
+    "POST /api/assignjudges - Automatically assign judges to projects",
+    "GET /api/unscored/judge/:judgeId - Get unscored projects for judge",
+    "GET /api/scored/judge/:judgeId - Get scored projects for judge",
+    "PUT /api/scoreupdate/judge/:judgeId/project/:projectId/category/:category - Update project score",
+    "GET /api/winners - Get winners by category",
+    "GET /api/categories/judge/:judgeId/project/:projectId - Get categories for project",
+    "POST /api/apis - Upload API sponsor categories"
+  ]
+}
